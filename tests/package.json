@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node digestion.mjs"
+    "test": "node muscle-emphasis.mjs && node digestion.mjs && node circulation.mjs && node circulation-models.mjs"
   },
   "dependencies": {
     "@gltf-transform/core": "4.5.1",

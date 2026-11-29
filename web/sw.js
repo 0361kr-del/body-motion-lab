@@ -1,6 +1,7 @@
-const CACHE_NAME='body-motion-lab-qwop-bonus1';
+const CACHE_NAME='body-motion-lab-circulation-v1';
 
 const CORE_ASSETS=[
+  './circulation.html', './circulation.css', './circulation.js', './circulation-data.mjs', './circulation-3d.js',
   './qwop.html', './vendor/planck.min.js',
   './muscle-emphasis.js',
   './digestion.html', './digestion.css', './digestion.js', './digestion-data.js', './digestion-3d.js',
@@ -104,7 +105,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     for(const key of await caches.keys()){
-      if(key!==CACHE_NAME)await caches.delete(key);
+      if(key.startsWith('body-motion-lab-')&&key!==CACHE_NAME)await caches.delete(key);
     }
     await self.clients.claim();
   })());
