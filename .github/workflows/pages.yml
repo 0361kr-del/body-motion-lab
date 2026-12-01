@@ -40,6 +40,12 @@ jobs:
           node --check site-source/dist/sw.js
           node --check site-source/dist/digestion.js
           node --check site-source/dist/digestion-3d.js
+          node --check site-source/dist/circulation.js
+          node --check site-source/dist/circulation-3d.js
+          node --check site-source/dist/respiration.js
+          node --check site-source/dist/respiration-3d.js
+          node tests/circulation.mjs
+          node tests/respiration.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site-source/dist

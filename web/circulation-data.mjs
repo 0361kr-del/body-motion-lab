@@ -34,6 +34,6 @@ export function beatAt(seconds,mode='rest'){
 }
 // 후속 차시는 이 연결 데이터를 활용해 독립 페이지로 확장할 수 있습니다.
 export const CONNECTIONS={
-  breathing:{lesson:5,koTitle:'호흡기관과 연결',text:'폐에서 받은 산소를 혈액이 온몸으로 옮겨요. 혈액이 가져온 이산화 탄소는 폐를 거쳐 몸 밖으로 나가요.',question:'들이마신 공기의 산소는 어떻게 발끝까지 갈까요?'},
+  breathing:{lesson:5,link:['respiration.html','5차시 숨의 여행 관찰하기'],koTitle:'호흡기관과 연결',text:'폐에서 받은 산소를 혈액이 온몸으로 옮겨요. 혈액이 가져온 이산화 탄소는 폐를 거쳐 몸 밖으로 나가요.',question:'들이마신 공기의 산소는 어떻게 발끝까지 갈까요?'},
   excretion:{lesson:6,koTitle:'배설기관과 연결',text:'콩팥은 혈액에서 노폐물과 여분의 물을 걸러 오줌을 만들어요. 걸러진 혈액은 다시 순환해요.',question:'혈액 속 노폐물은 어떤 기관에서 걸러질까요?'}
 };

@@ -29,7 +29,7 @@ class Element{
  constructor(tag='div'){this.tag=tag;this.children=[];this.attributes={};this.dataset={};this.style={};this.value='';this.checked=false;this.hidden=false;this.textContent='';this.classList={toggle(){},add(){},remove(){}}}
  append(n){this.children.push(n)}replaceChildren(...children){this.children=children}get firstChild(){return this.children[0]}
  setAttribute(k,v){this.attributes[k]=String(v)}getAttribute(k){return this.attributes[k]??null}toggleAttribute(k,on){if(on)this.setAttribute(k,'');else delete this.attributes[k]}
- addEventListener(){}getTotalLength(){return 120}getPointAtLength(v){return {x:v,y:120-v}}
+ addEventListener(){}focus(){}getTotalLength(){return 120}getPointAtLength(v){return {x:v,y:120-v}}
 }
 const html=read('web/circulation.html');
 const ids=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(x=>['#'+x[1],new Element()]));
@@ -39,7 +39,8 @@ const groups={stage:make('stage',['1','0','3','4']),mode:make('mode',['rest','ex
 ids['#stepPause'].checked=true;
 const listeners={},windowListeners={};let requested=0;
 const document={hidden:false,querySelector:s=>{assert(ids[s],`Unknown selector ${s}`);return ids[s]},getElementById:id=>ids['#'+id],querySelectorAll:s=>{if(s==='#route button')return ids['#route'].children;const m=s.match(/^\[data-(\w+)(?:="([^"]+)")?\]$/);assert(m,`Unknown selector ${s}`);return groups[m[1]].filter(e=>!m[2]||e.dataset[m[1]]===m[2])},createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag),addEventListener:(k,fn)=>listeners[k]=fn};
-const context=vm.createContext({...Data,document,window:{addEventListener:(k,fn)=>windowListeners[k]=fn},navigator:{},location:{protocol:'http:'},matchMedia:()=>({matches:false}),console,requestAnimationFrame:()=>++requested,cancelAnimationFrame(){}});
+let fakeNow=0;const intervals=[];
+const context=vm.createContext({...Data,performance:{now:()=>fakeNow},setInterval:fn=>intervals.push(fn),clearInterval(){},document,window:{addEventListener:(k,fn)=>windowListeners[k]=fn},navigator:{},location:{protocol:'http:'},matchMedia:()=>({matches:false}),console,requestAnimationFrame:()=>++requested,cancelAnimationFrame(){}});
 const source=read('web/circulation.js').replace(/^import .*;\n/,'');
 vm.runInContext(source,context);
 const run=s=>vm.runInContext(s,context),position=()=>run('state.position');
@@ -55,14 +56,18 @@ ids['#seek'].oninput({target:{value:'6'}});ids['#next'].onclick();assert.equal(p
 ids['#stepPause'].checked=false;run('state.position=5.99;tick(5000);tick(5100)');assert(position()<1);assert.equal(run('state.playing'),true);
 document.hidden=true;listeners.visibilitychange();const hiddenPos=position();run('tick(9999)');assert.equal(position(),hiddenPos);document.hidden=false;listeners.visibilitychange();run('tick(11000)');assert.equal(position(),hiddenPos);
 for(const node of groups.connection){node.onclick();assert(ids['#connectionDiagram'].children.length>0)}assert.match(ids['#connectionText'].textContent,/콩팥/);
+groups.connection[1].onclick();assert.equal(ids['#connectionLink'].hidden,false);assert.equal(ids['#connectionLink'].getAttribute('href'),'respiration.html');groups.connection[2].onclick();assert.equal(ids['#connectionLink'].hidden,true);groups.connection[0].onclick();assert.equal(ids['#connectionLink'].getAttribute('href'),'digestion.html');
 for(const node of groups.answer)node.onclick();assert.match(ids['#quizFeedback'].textContent,/산소/);groups.answer[0].onclick();assert.match(ids['#quizFeedback'].textContent,/맞아요/);
 run("view('three')");assert.equal(ids['#bloodMap'].getAttribute('hidden'),'');assert.equal(ids['#threeStage'].hidden,false);ids['#flowView'].onclick();assert.equal(ids['#bloodMap'].getAttribute('hidden'),null);
+// 펌프 실험: 빠르게 누른 쪽이 더 많은 물을 옮김
+ids['#pumpStart'].onclick();for(let i=0;i<6;i++)ids['#pumpPress'].onclick();fakeNow=10001;intervals.at(-1)();assert.equal(ids['#pumpSlowAmount'].textContent,'12 mL');assert.equal(ids['#pumpPress'].disabled,true);
+ids['#pumpFast'].onclick();ids['#pumpStart'].onclick();for(let i=0;i<15;i++)ids['#pumpPress'].onclick();fakeNow=30000;intervals.at(-1)();assert.equal(ids['#pumpFastAmount'].textContent,'30 mL');assert.match(ids['#pumpCompare'].textContent,/18 mL 더/);
 ids['#restart'].onclick();assert.equal(position(),0);assert.equal(run('state.playing'),false);
 for(const p of [0,1,1.999,2,3,4,4.999,5,6]){run(`jump(${p})`);for(const n of [...ids['#bloodDots'].children,...ids['#microParticles'].children,ids['#traveler']])for(const value of Object.values(n.attributes))assert(!/NaN|Infinity/.test(value))}
 // Cross-page references and SW coverage, including all restored dependencies.
 const assets=Array.from(read('web/sw.js').matchAll(/'\.\/([^']*)'/g),m=>m[1]);
 for(const asset of assets)assert(fs.existsSync(path.join(root,'site-source/dist',asset)),`Missing offline asset: ${asset}`);
 for(const name of ['circulation.html','circulation.css','circulation.js','circulation-data.mjs','circulation-3d.js','qwop.html','digestion.html'])assert(assets.includes(name));
-for(const name of ['digestion.html','qwop.html','circulation.html'])assert(read('web/index.html').includes(`href="${name}"`));
+for(const name of ['digestion.html','qwop.html','circulation.html','respiration.html'])assert(read('web/index.html').includes(`href="${name}"`));
 assert(read('web/index.html').includes('id="cardObserve"'));assert(read('web/index.html').includes('id="cardMotion"'));
 console.log('PASS: circulation timing, oxygen continuity, pause/resume, loop, exchange scrubbing, manual controls, hidden-tab suspension, connections, quiz, SVG visibility and offline asset paths');

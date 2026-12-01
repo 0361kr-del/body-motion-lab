@@ -26,6 +26,7 @@ function updateStage(){
  $('#microHeading').textContent=index===1?'폐에서 주고받기':index===4?'온몸에서 주고받기':'심장과 혈관';
  $('#microTop').textContent='혈액';
  $('#microBottom').textContent=index===1?'폐 속 공기':index===4?'몸의 세포':'혈관을 따라 이동해요';
+ $('#microBottomBand').setAttribute('opacity',index===1||index===4?'1':'.35');
  $('#microCaption').textContent=index===1?'산소: 폐 → 혈액  /  이산화 탄소: 혈액 → 폐':index===4?'산소·영양소: 혈액 → 세포  /  이산화 탄소: 세포 → 혈액':'심장이 오므라들면 혈액을 밀어내요.';
  $('#micro').setAttribute('aria-label',$('#microCaption').textContent);
  $('#microKey').textContent=index===4?'O₂ 산소 · 영 영양소 · CO₂ 이산화 탄소':'O₂ 산소 · CO₂ 이산화 탄소';
@@ -107,7 +108,7 @@ function connection(id){
  $('#connectionTitle').textContent=digestion?'영양소도 혈액을 타고':CONNECTIONS[id].koTitle;
  $('#connectionText').textContent=digestion?'작은창자에서 흡수된 영양소가 혈액 등을 통해 온몸으로 운반돼요.':CONNECTIONS[id].text;
  $('#connectionQuestion').textContent=digestion?'음식물이 그대로 혈관 속을 흐르는 걸까요?':CONNECTIONS[id].question;
- $('#digestionLink').hidden=!digestion;
+ const link=CONNECTIONS[id]?.link||(digestion?['digestion.html','소화기관 다시 관찰하기']:null);$('#connectionLink').hidden=!link;if(link){$('#connectionLink').setAttribute('href',link[0]);$('#connectionLink').textContent=link[1]}
  const nodes=digestion?[['작은창자','흡수'],['간','혈액을 거쳐'],['순환','심장·폐를 거쳐'],['온몸','영양소 전달']]:breathing?[['폐 속 공기','산소'],['혈액','심장을 거쳐'],['온몸','세포에 전달']]:[['혈액','노폐물·여분의 물'],['콩팥','거르기'],['오줌','방광에 모여요']];
  $('#connectionDiagram').replaceChildren();nodes.forEach(([title,sub],i)=>{if(i){const arrow=document.createElement('span');arrow.className='connection-arrow';arrow.textContent='→';$('#connectionDiagram').append(arrow)}const n=document.createElement('div');n.className='connection-node';n.innerHTML=`${title}<small>${sub}</small>`;$('#connectionDiagram').append(n)});
  const note=document.createElement('p');note.textContent=digestion?'포도당 등의 이동 예 · 음식물 자체가 이동하지 않아요.':breathing?'이산화 탄소는 온몸에서 혈액을 거쳐 폐 속 공기로 이동해요.':'걸러진 혈액은 다시 순환해요. 혈액 전체가 오줌이 되지 않아요.';$('#connectionDiagram').append(note);
@@ -120,5 +121,19 @@ window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);raf=0;v
 window.addEventListener('pageshow',e=>{if(e.persisted){view('flow');last=0;schedule()}});
 // 기존 루트의 서비스 워커를 사용. 직접 URL로 접속해도 같은 캐시 범위로 등록합니다.
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+// 펌프 실험: 같은 10초 동안 빠르게 누르면 더 많은 물이 이동해요(심장 박동과 혈액량 비교).
+const pump={which:'slow',running:false,count:0,timer:0,endAt:0,offset:0,results:{}};
+function pumpWhich(which){if(pump.running)return;pump.which=which;[['slow','#pumpSlow'],['fast','#pumpFast']].forEach(([w,id])=>{const on=w===which;$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))});$('#pumpStatus').textContent=which==='slow'?'천천히, 일정하게 눌러요. ‘10초 시작’을 눌러요.':'최대한 빠르게 눌러요. ‘10초 시작’을 눌러요.'}
+function pumpFinish(){
+ clearInterval(pump.timer);pump.running=false;$('#pumpPress').disabled=true;$('#pumpStart').disabled=false;
+ const amount=pump.count*2;pump.results[pump.which]=amount;
+ const key=pump.which==='slow'?'Slow':'Fast';$('#pump'+key+'Count').textContent=pump.count+'번';$('#pump'+key+'Amount').textContent=amount+' mL';
+ $('#pumpStatus').textContent=`10초 동안 ${pump.count}번 눌러 물 ${amount} mL를 옮겼어요.`;
+ const {slow,fast}=pump.results;
+ $('#pumpCompare').textContent=slow!=null&&fast!=null?(fast>slow?`빠르게 누를 때 ${fast-slow} mL 더 옮겼어요. 심장이 빨리 뛰면 같은 시간에 더 많은 혈액을 보낼 수 있어요.`:'빠르게 누른 결과가 더 적거나 같아요. 다시 해 보세요.'):'두 가지 빠르기를 모두 해 보세요.';
+}
+$('#pumpSlow').onclick=()=>pumpWhich('slow');$('#pumpFast').onclick=()=>pumpWhich('fast');
+$('#pumpStart').onclick=()=>{pump.running=true;pump.count=0;pump.endAt=performance.now()+10000;$('#pumpLevel').setAttribute('height','0');$('#pumpLevel').setAttribute('y','158');$('#pumpPress').disabled=false;$('#pumpStart').disabled=true;$('#pumpPress').focus();$('#pumpStatus').textContent='펌프 꾹! 10초';pump.timer=setInterval(()=>{const left=Math.max(0,(pump.endAt-performance.now())/1000);$('#pumpStatus').textContent=`${left.toFixed(1)}초 남았어요 · ${pump.count}번`;if(left<=0)pumpFinish()},100)};
+$('#pumpPress').onclick=()=>{if(!pump.running)return;pump.count++;pump.offset-=24;$('#pumpFlow').style.strokeDashoffset=String(pump.offset);const h=Math.min(40,pump.count*.9);$('#pumpLevel').setAttribute('height',String(h));$('#pumpLevel').setAttribute('y',String(158-h));const bulb=$('#pumpBulb');bulb.classList.toggle('squeeze',false);void bulb.getBoundingClientRect?.();bulb.classList.toggle('squeeze',true)};
 $$('[data-col="rest"]').forEach(n=>n.classList.add('selected'));
 connection('digestion');draw();

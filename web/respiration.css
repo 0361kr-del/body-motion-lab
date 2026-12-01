@@ -1,0 +1,74 @@
+/* 5차시 호흡기관: circulation.css의 공통 화면 위에 필요한 부분만 더합니다. */
+:root{--fresh:#8be8cc;--used:#c3b8dc;--amber:#f8df9c}
+#breathIcon{color:var(--fresh);display:inline-block;font-size:24px;transition:transform .1s linear}
+#airMap{width:100%;height:100%;display:block}
+.vessels-air path{stroke:none}
+.organ-hit{cursor:pointer;outline:none}
+.organ-hit:focus-visible path,.organ-hit:focus-visible rect{stroke:var(--amber)!important;stroke-width:4}
+.organ-hit.selected #lungR,.organ-hit.selected #lungL{stroke:var(--amber);stroke-width:4}
+.organ-hit.selected #tracheaTube,.organ-hit.selected #bronchiTube{stroke:#fff4c9}
+.map-pick.selected rect{fill:#3b3a25;stroke:var(--amber);stroke-width:2.5}
+.map-pick:focus-visible rect{stroke:var(--amber);stroke-width:3}
+.map-pick:focus-visible{outline:none}
+.diaphragm-label{fill:#e8b46f!important}
+.labels path{fill:none;opacity:.6}
+.legend i.fresh{background:var(--fresh)}.legend i.used{background:var(--used)}
+.hold-btn{background:#2c2f4d;border-color:#8f86c6;font-weight:700;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.hold-btn.pressed,.hold-btn[aria-pressed=true]{background:#4f468f;border-color:#d2c9ff;color:#fff}
+.hold-help{font-size:12px;color:var(--muted);margin:8px 0 0}
+.rangeends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:-4px 0 8px}
+#airWhere{color:#cfe9e0}
+.discovery h2{margin:10px 0 12px}
+.think{margin-top:14px;background:#0c1c29;border-radius:12px;padding:10px 14px;font-size:14px}
+.think summary{cursor:pointer;color:var(--mint);min-height:30px;line-height:1.5}
+.think p{color:#d6e5ec;margin-top:8px}
+#microPanel.focus{outline:2px solid var(--amber);outline-offset:2px}
+#micro text{font-size:14px;font-weight:500}
+.air-bars{margin:14px 0 4px;font-size:13px}
+.bar-title{font-weight:700;margin:10px 0 4px;color:#d5e4ec}
+.bar-row{display:grid;grid-template-columns:96px 1fr 66px;gap:8px;align-items:center;margin:4px 0}
+.bar-row span{color:var(--muted)}
+.bar-row b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#0c1c29;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;min-width:3px}
+.bar i.fresh{background:var(--fresh)}.bar i.used{background:var(--used)}
+.compare table{margin-top:6px}
+#route{grid-template-columns:repeat(6,minmax(0,1fr))}
+.activity{border:1px solid var(--line);border-radius:18px;padding:24px;background:#102331;margin-bottom:24px}
+.activity h2{font-size:22px;margin-top:4px}
+.activity-lead{color:#bfd3dd;margin:12px 0 18px;max-width:880px}
+.count-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.count-box{background:#0b1b28;border-radius:14px;padding:18px}
+.count-select{display:flex;gap:6px;flex-wrap:wrap}
+.count-select button{font-size:14px;flex:1}
+.count-display{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:18px 0;font-variant-numeric:tabular-nums}
+.count-display span{font-size:30px;color:var(--muted)}
+.count-display strong{font-size:56px;line-height:1;margin-left:24px;color:var(--fresh)}
+.count-display small{color:var(--muted);font-size:14px}
+.count-buttons{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px}
+#countTap{font-size:18px;font-weight:750;min-height:64px;background:#24474a;border-color:var(--fresh)}
+#countTap:disabled{background:#172d3e;border-color:var(--line);cursor:not-allowed}
+#countStatus{font-size:14px;color:#c4e5da;margin-top:12px;min-height:24px}
+.count-result table{margin-top:0}
+.model-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}
+#strawModel{width:100%;max-width:300px;display:block;margin:auto}
+#strawModel #bagL,#strawModel #bagR{transform-box:fill-box;transition:transform .9s ease}
+#strawModel #bagL{transform-origin:85% 0}#strawModel #bagR{transform-origin:15% 0}
+#strawModel.blow #bagL,#strawModel.blow #bagR{transform:scale(1.22)}
+.model-row{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-bottom:10px}
+.model-row span{font-size:14px;color:#d5e4ec}
+.model-row button{font-size:14px;padding:8px 6px}
+.model-row button.right{background:#2a514d;border-color:var(--mint);color:#c9ffed}
+.model-row button.wrong{background:#4d2b35;border-color:#f08a9a;color:#ffd9df}
+#blowModel{margin-top:6px;font-size:14px}
+#modelFeedback{color:var(--mint);font-size:14px;margin-top:12px;min-height:24px}
+.breathing-quiz .quiz-item{margin:18px 0}
+.breathing-quiz h3{font-size:17px;margin-bottom:10px}
+.quiz-choices{display:flex;gap:10px;flex-wrap:wrap}
+.quiz-choices button{font-size:14px;text-align:left}
+.quiz-feedback{font-size:14px;margin-top:10px;color:#ffd0a8}
+.quiz-feedback.ok{color:var(--mint)}
+.connections{margin-bottom:8px}
+@media(max-width:1100px){#route{grid-template-columns:repeat(3,1fr)}.model-grid{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:780px){.count-grid{grid-template-columns:1fr}.model-grid{grid-template-columns:1fr}#strawModel{max-width:220px}}
+@media(max-width:550px){#airMap text{font-size:20px}#airMap .map-small,#airMap .map-caption{font-size:17px}.activity{padding:18px}.model-row{grid-template-columns:1fr 1fr 1fr}.model-row span{grid-column:1/-1}.quiz-choices{display:grid}.bar-row{grid-template-columns:96px 1fr 66px;gap:6px}.count-display strong{font-size:46px}.hold-help{font-size:11px}}
