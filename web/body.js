@@ -18,7 +18,7 @@ const status=s=>{const el=$('#status');if(el.textContent!==s)el.textContent=s};
 
 // ── 카메라 추적 상태 ──
 let rawLm=null,rawWorld=null,smLm=null,smWorld=null,lastSeen=0,detectCost=60,detectGap=100;
-// ── 근육 상태: [관절, 1=굽힐 때 줄어듦 / -1=펼 때 줄어듦] ──
+// ── 근육 상태: [관절, 1=구부릴 때 줄어듦 / -1=펼 때 줄어듦] ──
 const PAIRS={biceps_brachii:['arms',1],brachialis:['arms',1],brachioradialis:['arms',1],triceps_brachii:['arms',-1],hamstrings:['legs',1],quads:['legs',-1]};
 const work={R:{arms:[0,0],legs:[0,0]},L:{arms:[0,0],legs:[0,0]}},prevFlex={R:{arms:0,legs:0},L:{arms:0,legs:0}};
 const LABEL_SETS={
@@ -129,7 +129,7 @@ function addMesh(source,data,side){
       const contract={biceps_brachii:.38,brachialis:.26,hamstrings:.30,triceps_brachii:-.18,quads:-.14}[data.id];
       const cx=(side==='R'?-1:1)*(arm?(.217-(y-1.05)*.19):.095);
       const cz=arm?(data.id==='triceps_brachii'?.044:.092):.055;
-      // 옆면 시점에서 팔 안쪽 근육의 볼록함이 또렷하게 드러나도록 앞쪽(+Z) 부풀림 강화
+      // 옆면 시점에서 위팔 안쪽 근육의 볼록함이 또렷하게 드러나도록 앞쪽(+Z) 부풀림 강화
       const frontBoost=data.id==='biceps_brachii'&&z>cz?2.05:1.45;
       target[i*3]=cx+(x-cx)*(1+contract*e);
       target[i*3+1]=y-(y-center)*contract*e;
@@ -398,7 +398,7 @@ function updateWork(dt){
     w[1]+=(T.MathUtils.clamp((-v-30)/60,0,1)-w[1])*k;
   }
 }
-// 굽힌 상태를 유지할 때도 이름표에 '줄어듦 · 볼록' / '늘어남 · 평평'이 계속 유지됨
+// 구부린 상태를 유지할 때도 이름표에 '줄어듦 · 볼록' / '늘어남 · 평평'이 계속 유지됨
 function muscleState(id,side){
   const p=PAIRS[id];if(!p)return '';
   const f=flex[side][p[0]]/125,x=p[1]>0?f:1-f;
@@ -489,7 +489,7 @@ function labelsUpdate(){
       L.em.textContent=st==='short'?'줄어듦 · 볼록':st==='long'?'늘어남 · 평평':'';
     }
   }
-  // 2차시(움직임 관찰) 또는 굽힘 중일 때 안쪽 근육 시작~끝 길이 측정선 표시
+  // 2차시(움직임 관찰) 또는 구부림 중일 때 안쪽 근육 시작~끝 길이 측정선 표시
   if(show&&!organGuard&&region!=='head'&&layer!=='bone'&&(activity==='motion'||angle>5||mode==='camera')){
     const side=flex.L[motion]>flex.R[motion]?'L':'R';
     const limbKey=motion==='arms'?'arm':'leg';
@@ -522,12 +522,12 @@ function updateLengthReadout(m){
 function setMotion(m){
   motion=m;
   document.querySelectorAll('[data-motion]').forEach(b=>{b.classList.toggle('active',b.dataset.motion===m);b.setAttribute('aria-pressed',b.dataset.motion===m)});
-  $('#jointTitle').textContent=m==='arms'?'팔 굽힘':'다리(무릎) 굽힘';
-  $('#frontMuscle').innerHTML='<i class="red"></i>'+(m==='arms'?'팔 안쪽 근육 <small>(이두근)</small>':'허벅지 앞쪽 근육 <small>(넙다리네갈래근)</small>');
-  $('#backMuscle').innerHTML='<i class="blue"></i>'+(m==='arms'?'팔 바깥쪽 근육 <small>(삼두근)</small>':'허벅지 뒤쪽 근육 <small>(넙다리뒤근육)</small>');
+  $('#jointTitle').textContent=m==='arms'?'팔 구부림':'다리(무릎) 구부림';
+  $('#frontMuscle').innerHTML='<i class="red"></i>'+(m==='arms'?'위팔 안쪽 근육':'허벅지 앞쪽 근육');
+  $('#backMuscle').innerHTML='<i class="blue"></i>'+(m==='arms'?'위팔 바깥쪽 근육':'허벅지 뒤쪽 근육');
   $('#motionLesson').textContent=m==='arms'
-    ?'팔을 굽히면 팔 안쪽 근육의 길이가 줄어들고 볼록해지며, 팔 바깥쪽 근육은 길이가 늘어나고 평평해져요. 뼈의 길이는 그대로예요.'
-    :'무릎을 굽히면 허벅지 뒤쪽 근육의 길이가 줄어들고 볼록해지며, 허벅지 앞쪽 근육은 길이가 늘어나고 평평해져요. 뼈의 길이는 그대로예요.';
+    ?'팔을 구부리면 위팔 안쪽 근육의 길이가 줄어들고 위팔 안쪽이 볼록해져요. 위팔 바깥쪽 근육의 길이는 늘어나요. 안쪽 근육과 바깥쪽 근육이 함께 작용하며, 뼈의 길이는 그대로예요.'
+    :'다리를 구부리면 허벅지 앞쪽 근육의 길이가 늘어나요. 허벅지 앞쪽 근육의 길이가 줄어들면서 구부린 다리가 펴져요. 뼈의 길이는 그대로예요.';
   if(mode==='model')updateDemo(angle);
 }
 function resetBones(){bones.forEach(b=>{b.position.copy(b.userData.rest);b.quaternion.identity();b.scale.setScalar(1)})}
@@ -651,7 +651,7 @@ function toggleCameraSideView(){
   $('#sideViewCamBtn').classList.toggle('active',camSideView);
   if(frozen){
     setView(camSideView?'side':'front');
-    status(camSideView?'멈춘 자세를 옆에서 보고 있어요. 팔 안쪽 근육의 볼록함을 확인해 보세요.':'멈춘 자세를 앞에서 보고 있어요.');
+    status(camSideView?'멈춘 자세를 옆에서 보고 있어요. 위팔 안쪽 근육의 볼록함을 확인해 보세요.':'멈춘 자세를 앞에서 보고 있어요.');
     return;
   }
   if(camSideView){
@@ -660,7 +660,7 @@ function toggleCameraSideView(){
     root.matrixAutoUpdate=true;root.position.set(0,0,0);root.rotation.set(0,0,0);root.scale.setScalar(1);root.updateMatrix();root.visible=true;
     controls.enabled=true;$('.viewtools').hidden=false;
     setView('side');
-    status('정면을 보고 팔을 굽혀 보세요! 3D 모형을 옆면 시점으로 보여 주고 있어요.');
+    status('정면을 보고 팔을 구부려 보세요! 3D 모형을 옆면 시점으로 보여 주고 있어요.');
   }else{
     video.hidden=false;
     root.matrixAutoUpdate=false;controls.enabled=false;$('.viewtools').hidden=true;
@@ -879,7 +879,7 @@ function toggleSpeak(){
   synth.cancel();
   let text='';
   if(organGuard){
-    text=$('#organBanner').textContent.replace('🛡️','').trim()+' 뼈는 우리 몸의 모양을 만들고, 몸을 지탱하며, 뇌와 심장, 폐 같은 기관을 보호해요.';
+    text=$('#organBanner').textContent.replace('🛡️','').trim()+' 뼈는 우리 몸의 형태를 만들고, 몸을 지탱하며, 뇌와 심장, 폐 같은 기관을 보호해요.';
   }else if(activity==='motion'){
     text=$('#motionLesson').textContent+` 현재 각도는 ${$('#angle').textContent}도예요. 편 때 100과 비교한 길이는 ${$('#frontNowLen').textContent}입니다.`;
   }else{

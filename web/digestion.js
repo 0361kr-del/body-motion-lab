@@ -40,7 +40,7 @@ function draw(){
  d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('r',r);d.setAttribute('fill',current>=4?'#c8a16f':'#ffdc83');d.setAttribute('opacity',x<350?1:0);
  const o=microOut[i],q=(mf*2+i/24)%1;const active=current===3||current===4;o.setAttribute('cx',80+(i%8)*27);o.setAttribute('cy',55-q*54);o.setAttribute('fill',current===3?'#8be8cc':'#79c9ff');o.setAttribute('opacity',active?Math.sin(q*Math.PI):0);
  });
- $('#microLabel').textContent=['씹기 + 침의 작용 (변화 원리 모형)','관의 근육이 오므라들며 이동','근육 운동 + 위액과 섞임','초록 점: 영양소가 벽을 지나 몸속으로','파란 점: 물이 벽을 지나 몸속으로','찌꺼기가 몸 밖으로'][current];
+ $('#microLabel').textContent=['이로 잘게 부수고 침과 섞어요','식도를 지나 위로 이동','소화를 돕는 액체와 섞여 더 잘게 쪼개져요','초록 점: 영양소가 흡수되어 몸속으로','파란 점: 수분이 흡수되어 몸속으로','음식물 찌꺼기가 몸 밖으로'][current];
 }
 $('#play').onclick=()=>{if(time>=TOTAL)time=0;setPlaying(!playing);draw()};$('#restart').onclick=()=>{time=0;setPlaying(false);draw()};$('#previous').onclick=()=>jump(current-1);$('#next').onclick=()=>jump(current+1);$('#seek').oninput=e=>{time=+e.target.value;setPlaying(false);draw()};
 $('#helpers').onchange=e=>{const on=e.target.checked;$('#helperInfo').hidden=!on;$('#supportOrgans').setAttribute('opacity',on?.8:.15);viewer?.setHelpers(on)};$('#supportOrgans').setAttribute('opacity',.15);
@@ -50,7 +50,7 @@ $('#threeView').onclick=async()=>{if(loading3d)return;view='three';$('#bodyMap')
 $('#threeReset').onclick=()=>viewer?.reset();$('#skinContext').onchange=e=>viewer?.setContext(e.target.checked);
 $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#playStatus').textContent='이 브라우저에서는 전체 화면을 지원하지 않아요.'}};
 document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden)setPlaying(false)});
-const quiz=[{q:'영양소 대부분을 흡수하는 곳은?',a:['위','작은창자','큰창자'],correct:1,why:'작게 분해된 영양소 대부분은 작은창자 벽을 지나 흡수돼요.'},{q:'식도에서 음식물이 이동하는 까닭은?',a:['근육이 차례로 오므라들어서','중력만 작용해서','뼈가 음식물을 밀어서'],correct:0,why:'식도 근육의 연동 운동이 음식물을 밀어 보내요.'},{q:'소화기관의 역할을 바르게 설명한 것은?',a:['물은 큰창자에서만 흡수된다','음식물은 간을 통과한 뒤 위로 간다','간은 소화를 돕는 쓸개즙을 만든다'],correct:2,why:'간은 쓸개즙을 만들어요. 물은 작은창자와 큰창자 모두에서 흡수돼요.'}];
+const quiz=[{q:'영양소와 대부분의 수분을 흡수하는 곳은?',a:['위','작은창자','큰창자'],correct:1,why:'작은창자는 소화를 돕는 액체를 분비해 음식물을 잘게 분해하고, 영양소와 대부분의 수분을 흡수해요.'},{q:'음식물이 소화되는 순서로 알맞은 것은?',a:['입 → 식도 → 위 → 작은창자 → 큰창자 → 항문','입 → 위 → 식도 → 큰창자 → 작은창자 → 항문','입 → 식도 → 간 → 쓸개 → 이자 → 항문'],correct:0,why:'음식물은 입, 식도, 위, 작은창자, 큰창자를 지나 남은 찌꺼기가 항문으로 나가요.'},{q:'간, 쓸개, 이자에 대해 바르게 설명한 것은?',a:['음식물이 차례로 지나가는 통로이다','음식물 찌꺼기를 몸 밖으로 내보낸다','소화를 도와주는 기관이다'],correct:2,why:'간, 쓸개, 이자는 소화를 도와주는 기관이에요. 음식물이 직접 지나가지는 않아요.'}];
 quiz.forEach((q,i)=>{const a=document.createElement('article'),p=document.createElement('p'),feedback=document.createElement('p');p.textContent=`${i+1}. ${q.q}`;a.append(p);feedback.className='feedback';feedback.setAttribute('role','status');q.a.forEach((text,j)=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>{a.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));feedback.textContent=j===q.correct?'맞아요! '+q.why:'다시 관찰해 봐요. '+q.why};a.append(b)});a.append(feedback);$('#quizItems').append(a)});
 function tick(t){requestAnimationFrame(tick);const dt=last?Math.min((t-last)/1000,.15):0;last=t;if(document.hidden)return;if(playing){const r=advance(time,dt*+$('#speed').value,$('#stepPause').checked);time=r.time;if(r.stop)setPlaying(false)}if(t-lastPaint>33){draw();viewer?.render(view==='three');lastPaint=t}}
 draw();requestAnimationFrame(tick);

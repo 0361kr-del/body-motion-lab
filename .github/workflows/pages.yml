@@ -44,6 +44,9 @@ jobs:
           node --check site-source/dist/circulation-3d.js
           node --check site-source/dist/respiration.js
           node --check site-source/dist/respiration-3d.js
+          node --check site-source/dist/anatomy.js
+          node --check site-source/dist/app.js
+          node --check site-source/dist/digestion-data.js
           node tests/circulation.mjs
           node tests/respiration.mjs
       - uses: actions/upload-pages-artifact@v3

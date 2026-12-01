@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101c2a'/><text x='16' y='23' text-anchor='middle' font-size='20' fill='%23e9d8b5'>◈</text></svg>">
+  <title>움직임 탐구실 — 팔 확대 3D 탐구</title>
+  <link rel="stylesheet" href="anatomy.css">
+  <style>
+    header{height:64px;gap:12px;padding:0 20px}
+    .back-btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:10px;background:#eef3f8;border:1px solid #cbd6e2;color:#22384f;font-size:14px;font-weight:700;text-decoration:none}
+    .header-tools{margin-left:auto;display:flex;gap:8px}
+    .header-tools button,button{min-height:48px}
+    .length-compare{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-size:13px;color:#4a5e72}
+    .length-compare b{font-size:15px;color:#1b2e42}
+    .length-compare .now b{color:#a84126}
+    .scope-credit{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px dashed #d9e3ec;font-size:12px;color:#66788a}
+    body.large-text{font-size:19px}
+    body.large-text p,body.large-text #partInfo p,body.large-text .discovery p{font-size:17px}
+    @media(max-width:840px){.course{display:none}header{padding:0 12px}.header-tools button{padding:6px 10px;font-size:13px}}
+  </style>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <header>
+    <a href="./?activity=motion" class="back-btn">← 2차시로 돌아가기</a>
+    <a href="./" class="brand"><span>◈</span> 움직임 탐구실</a>
+    <span class="course">6학년 과학 · 2차시 팔 확대 3D 탐구</span>
+    <div class="header-tools">
+      <button id="fontToggle" type="button" aria-pressed="false">가+ 크게</button>
+      <button id="speakBtn" type="button" aria-pressed="false">🔊 읽어주기</button>
+      <button id="fullscreen" type="button">교실 화면</button>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <div class="overline">2차시 보조 탐구 · 팔 확대 3D 모형</div>
+        <h1>팔을 구부리고 펼 때 근육은 어떻게 변할까요?</h1>
+        <p>팔뼈와 팔 안쪽·바깥쪽 근육의 길이와 볼록·평평 변화를 자세히 살펴봐요.</p>
+      </div>
+      <div class="mode">
+        <button id="modelMode" class="active" type="button">3D 모형</button>
+        <button id="cameraMode" type="button" disabled>📷 카메라 겹쳐 보기</button>
+      </div>
+    </div>
+    <div class="layout">
+      <section class="viewport" id="viewport">
+        <div class="viewbar">
+          <span id="viewTitle">오른팔 · 3D 해부학 모형</span>
+          <span class="chip">교과서 24~25쪽 · BodyParts3D</span>
+        </div>
+        <div id="stage">
+          <video id="video" autoplay muted playsinline hidden></video>
+          <div id="labels"></div>
+          <div id="loading" role="status">해부학 3D 모델 불러오는 중…</div>
+          <div class="viewtools">
+            <button data-view="front" type="button">앞면</button>
+            <button data-view="side" class="active" type="button">옆면</button>
+            <button data-view="back" type="button">뒷면</button>
+            <button id="reset" type="button">시점 초기화</button>
+          </div>
+          <div class="gesture" id="gesture">드래그하여 회전 · 휠 또는 두 손가락으로 확대</div>
+        </div>
+        <div class="statusbar">
+          <span id="status" role="status">3D 모델을 준비하고 있어요.</span>
+          <button id="flip" type="button" hidden>전·후면 전환</button>
+          <button id="stopCamera" type="button" hidden>카메라 끄기</button>
+        </div>
+        <div class="timeline">
+          <div class="motionheading">
+            <div><span class="overline">팔꿈치 구부림</span><strong><span id="angle">55</span><small>°</small></strong></div>
+            <button id="play" type="button" disabled>▶ 자동 움직임</button>
+          </div>
+          <label for="bend" class="sr-only">팔꿈치 구부림 각도</label>
+          <input id="bend" type="range" min="0" max="125" value="55" disabled>
+          <div class="rangeends"><span>0° · 편 때</span><span>125° · 구부렸을 때</span></div>
+        </div>
+      </section>
+      <aside>
+        <section class="panel">
+          <div class="overline">보이는 층</div>
+          <h2>뼈와 근육을 하나씩 살펴봐요</h2>
+          <div class="segments">
+            <button data-layer="bone" type="button">뼈</button>
+            <button data-layer="muscle" type="button">근육</button>
+            <button data-layer="both" class="active" type="button">함께</button>
+          </div>
+          <label class="row">근육 투명도 <output id="opacityValue">85%</output></label>
+          <input id="opacity" aria-label="근육 불투명도" type="range" min="15" max="100" value="85">
+          <label class="check"><input id="names" type="checkbox" checked> 주요 부위 이름표</label>
+          <label class="check"><input id="context" type="checkbox"> 더 알아보기 (어깨·주변 근육 함께 보기)</label>
+          <p class="hint">기본 화면은 팔뼈와 팔 안쪽·바깥쪽 근육에 집중해요.</p>
+        </section>
+        <section class="panel structures">
+          <div class="overline">부위 살펴보기</div>
+          <h2>부위를 선택해 보세요</h2>
+          <div id="parts"></div>
+          <div id="partInfo">
+            <strong>위팔 안쪽 근육</strong>
+            <p>위팔 안쪽에 있어요. 팔을 구부릴 때 길이가 줄어들고 볼록해지며 팔뼈를 당겨요.</p>
+          </div>
+          <div class="scope-credit">
+            <span>교과서 24~25쪽 범위</span>
+            <a href="#armSource">출처 밝히기</a>
+          </div>
+        </section>
+        <section class="discovery">
+          <span class="overline">근육 길이 재기</span>
+          <h2>근육은 당겨서 움직여요</h2>
+          <div class="pair">
+            <span><i class="red"></i>위팔 안쪽 근육</span>
+            <strong id="bicepsState">줄어듦 · 볼록</strong>
+          </div>
+          <div class="length-compare"><span>편 때 <b>100</b></span><span>→</span><span class="now">지금 <b id="bicepsLen">84</b></span></div>
+          <div class="meter"><div id="bicepsMeter"></div></div>
+          <div class="pair">
+            <span><i class="blue"></i>위팔 바깥쪽 근육</span>
+            <strong id="tricepsState">늘어남 · 평평</strong>
+          </div>
+          <div class="length-compare"><span>편 때 <b>100</b></span><span>→</span><span class="now">지금 <b id="tricepsLen">109</b></span></div>
+          <div class="meter blue"><div id="tricepsMeter"></div></div>
+          <p id="armLesson">팔을 구부리면 위팔 안쪽 근육의 길이가 줄어들고 볼록해지며, 위팔 바깥쪽 근육은 길이가 늘어나고 평평해져요. 팔뼈의 길이는 그대로예요.</p>
+          <small>※ 숫자는 실제 cm가 아니라 편 때(100)와 비교한 상대 길이예요.</small>
+        </section>
+      </aside>
+    </div>
+    <section class="activity">
+      <div><span class="overline">관찰 → 비교 → 설명</span><h2>이번에는 뼈만 남겨 볼까요?</h2></div>
+      <p>팔꿈치를 구부렸다 펴며 팔뼈의 길이가 변하는지 확인해 보세요.<br>근육을 다시 켜고, 위팔 안쪽 근육이 어떻게 볼록해지는지 설명해 보세요.</p>
+      <a href="schematic.html">팔·다리 2D 원리 모형 →</a>
+    </section>
+    <details id="armSource">
+      <summary>교과서 24~25쪽 범위 · 모형 안내 · 출처 밝히기</summary>
+      <p>3D 모형은 오른쪽 팔의 주요 뼈·근육입니다. 근육 변형과 관절 회전은 교육용 근사 표현이며 실제 근육 힘을 측정하지 않아요. 카메라 영상은 저장하거나 서버로 보내지 않아요.</p>
+      <p>BodyParts3D, © The Database Center for Life Science (CC BY 4.0 / 변환본 CC BY-SA 4.0). <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">공식 데이터 출처</a> · <a href="models/ATTRIBUTION.txt">상세 출처·라이선스</a>.</p>
+    </details>
+  </main>
+  <script type="module" src="anatomy.js"></script>
+</body>
+</html>

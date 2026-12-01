@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#152f2e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23152f2e'/><text x='16' y='23' text-anchor='middle' font-size='20' fill='%23d7ed83'>◎</text></svg>">
+  <title>움직임 탐구실 · 팔·다리 2D 원리 모형</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    header{height:68px;gap:12px;padding:0 20px}
+    .back-btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:10px;background:#eef5f0;border:1px solid #c9dcd1;color:#1d453e;font-size:14px;font-weight:700;text-decoration:none}
+    .header-tools{margin-left:auto;display:flex;gap:8px}
+    button{min-height:48px}
+    .len-row{font-size:13px;color:#3d5848;padding-top:4px}
+    .len-row b{font-size:15px;color:#17342e}
+    .scope-note{font-size:12px;color:#526b5c;margin-top:8px;display:block}
+    body.large-text{font-size:19px}
+    body.large-text p{font-size:17px}
+    @media(max-width:840px){.tag{display:none}header{padding:0 12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back-btn" href="./?activity=motion">← 2차시로 돌아가기</a>
+    <a class="brand" href="./"><span class="logo">◎</span> 움직임 탐구실</a>
+    <span class="tag">6학년 과학 · 2차시 2D 원리 모형</span>
+    <div class="header-tools">
+      <button id="fontToggle" type="button" aria-pressed="false">가+ 크게</button>
+      <button id="speakBtn" type="button" aria-pressed="false">🔊 읽어주기</button>
+      <button id="teacher" type="button">교실 화면</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">2차시 보조 탐구 · 2D 원리 모형</div>
+        <h1>움직이면, 근육 길이 변화가 보여요.</h1>
+        <p>팔과 다리를 구부리고 펴며 근육 길이가 줄어들고 늘어나는 원리를 관찰해 봐요.</p>
+      </div>
+      <div class="mode">
+        <button class="active" id="demo" type="button">모형으로 탐구</button>
+        <button id="camera" type="button">📷 내 몸으로 탐구</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="viewer">
+        <div class="viewtop">
+          <span id="badge">모형 관찰 중</span>
+          <span>교과서 24~25쪽 · 단순화 원리 모형</span>
+        </div>
+        <div class="stage">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="canvas" width="900" height="720" aria-label="움직이는 뼈와 근육 학습 모형"></canvas>
+          <div class="legend">
+            <span><i class="bone"></i>뼈</span>
+            <span><i class="front"></i>팔 안쪽 / 허벅지 앞쪽 근육</span>
+            <span><i class="back"></i>팔 바깥쪽 / 허벅지 뒤쪽 근육</span>
+          </div>
+        </div>
+        <div class="viewbottom">
+          <p id="status" role="status">모형의 팔과 다리를 움직여 보세요.</p>
+          <button id="flip" type="button" hidden>카메라 전환</button>
+        </div>
+      </section>
+      <aside>
+        <section class="panel">
+          <div class="eyebrow">관찰 층</div>
+          <h2>무엇을 볼까요?</h2>
+          <div class="layers" aria-label="표시 레이어">
+            <button data-layer="bone" type="button">뼈</button>
+            <button data-layer="muscle" type="button">근육</button>
+            <button data-layer="both" class="active" type="button">함께 보기</button>
+          </div>
+          <label class="check"><input id="names" type="checkbox" checked> 이름 표시</label>
+          <label class="opacity">겹쳐 보이는 진하기<input id="opacity" type="range" min="25" max="100" value="90"></label>
+        </section>
+        <section class="panel">
+          <div class="eyebrow">움직이기</div>
+          <h2>구부리고, 펴 보세요</h2>
+          <div class="parts">
+            <button data-part="arm" class="active" type="button">팔 관찰</button>
+            <button data-part="leg" type="button">다리 관찰</button>
+          </div>
+          <div id="demoControls">
+            <label for="bend" class="range-title">편 때 <strong id="degrees">90°</strong> 구부렸을 때</label>
+            <input id="bend" type="range" min="0" max="125" value="90">
+            <button id="play" class="wide" type="button">▶ 자동 움직임 시작</button>
+          </div>
+          <p id="cameraTip" hidden>둘이서 하자! 한 명은 태블릿을 들고, 한 명은 팔이나 다리 전체가 보이게 서서 천천히 구부려 봐요.</p>
+        </section>
+        <section class="insight">
+          <span class="pill">근육 길이 재기</span>
+          <h2 id="lessonTitle">근육은 짝을 이루어 일해요.</h2>
+          <p id="lesson">팔을 구부리면 위팔 안쪽 근육의 길이가 줄어들고 볼록해지며, 위팔 바깥쪽 근육은 길이가 늘어나고 평평해져요.</p>
+          <div class="muscle-row"><span id="frontName">위팔 안쪽 근육</span><strong id="frontState">줄어듦 · 볼록</strong></div>
+          <div class="len-row">편 때 <b>100</b> → 지금 <b id="frontLen">74</b></div>
+          <div class="muscle-row"><span id="backName">위팔 바깥쪽 근육</span><strong id="backState">늘어남 · 평평</strong></div>
+          <div class="len-row">편 때 <b>100</b> → 지금 <b id="backLen">114</b></div>
+          <span class="scope-note">※ 실제 cm가 아니라 편 때(100)와 비교한 상대 길이예요. (교과서 24~25쪽 범위)</span>
+        </section>
+      </aside>
+    </div>
+    <section class="bottom">
+      <div><span class="eyebrow">관찰 → 비교 → 설명</span><h2>천천히 움직이고, 서로 비교해요.</h2></div>
+      <p><b>편 때 → 구부렸을 때 → 다시 편 때</b><br>어느 근육의 길이가 줄어들고 볼록해지나요? 뼈의 길이도 변하나요?</p>
+      <p>둘이서 함께 · 밝은 곳에서<br>영상은 저장하거나 서버로 보내지 않아요.</p>
+    </section>
+    <details>
+      <summary>교과서 24~25쪽 범위 · 수업 준비와 모형 안내</summary>
+      <p>태블릿이나 노트북 브라우저에서 카메라를 허용해 주세요. 카메라가 없거나 권한이 없을 때도 모형 탐구는 사용할 수 있어요.</p>
+      <p>실제 몸속 영상이 아닌 2D 원리 모형이에요. 근육의 길이와 볼록·평평 변화는 원리를 보여 주기 위해 표현한 것이며 실제 근육 힘을 측정하지 않아요. 영상은 기기 안에서만 처리해요.</p>
+    </details>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

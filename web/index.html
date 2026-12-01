@@ -40,7 +40,7 @@
         <button id="cardMotion" class="activity-card" type="button" data-activity="motion">
           <span class="card-badge badge-motion">2차시</span>
           <strong class="card-title">팔·다리 움직이면 근육은?</strong>
-          <p class="card-desc">팔과 다리를 굽혔다 펴며 근육 길이가 어떻게 줄어들고 늘어나는지, 볼록·평평 변화를 재어 봐요.</p>
+          <p class="card-desc">팔과 다리를 구부렸다 펴며 근육 길이가 어떻게 줄어들고 늘어나는지, 볼록·평평 변화를 재어 봐요.</p>
           <span class="card-cta">움직임 실험하기 →</span>
         </button>
         <a href="qwop.html" class="activity-card" style="text-decoration:none;display:flex;flex-direction:column;color:inherit">
@@ -52,19 +52,19 @@
         <a href="digestion.html" class="activity-card" style="text-decoration:none;display:flex;flex-direction:column;color:inherit;border-color:#80d8b5">
           <span class="card-badge" style="background:#264f48;color:#aff3d6">3차시</span>
           <strong class="card-title">한 입의 음식, 몸속 여행</strong>
-          <p class="card-desc">입부터 항문까지 음식물의 변화를 따라가며 소화·흡수·배출을 비교해요. 실제 3D 소화기관도 돌려 볼 수 있어요.</p>
+          <p class="card-desc">입 → 식도 → 위 → 작은창자 → 큰창자 → 항문. 음식물이 소화되고 영양소와 수분이 흡수되는 과정을 따라가요. 3D 소화기관도 돌려 볼 수 있어요.</p>
           <span class="card-cta">소화 여행 시작하기 →</span>
         </a>
         <a href="circulation.html" class="activity-card" style="text-decoration:none;display:flex;flex-direction:column;color:inherit;border-color:#dd8c9b">
           <span class="card-badge" style="background:#633f50;color:#ffe4ea">4차시</span>
           <strong class="card-title">두근두근, 혈액의 여행</strong>
-          <p class="card-desc">심장·폐·온몸을 잇는 혈액의 길을 따라가요. 휴식과 운동을 비교하고 산소와 영양소의 이동을 살펴봐요.</p>
+          <p class="card-desc">심장의 펌프 작용으로 혈액이 혈관을 따라 온몸을 돌아요. 혈액이 운반하는 것을 살펴보고, 순환기관 실험 장치로 비교해요.</p>
           <span class="card-cta">혈액 여행 시작하기 →</span>
         </a>
         <a href="respiration.html" class="activity-card" style="text-decoration:none;display:flex;flex-direction:column;color:inherit;border-color:#8fd3e8">
           <span class="card-badge" style="background:#2a4a5a;color:#d6f4ff">5차시</span>
           <strong class="card-title">후~하, 숨의 여행</strong>
-          <p class="card-desc">코·기관·기관지·폐를 지나는 공기를 따라가요. 직접 숨을 들이마셔 보고, 내 호흡 수를 재어 휴식과 운동을 비교해요.</p>
+          <p class="card-desc">코 → 숨관 → 숨관가지 → 폐. 숨을 들이마시고 내쉴 때 공기가 이동하는 길을 따라가고, 나만의 호흡기관 모형과 비교해요.</p>
           <span class="card-cta">숨의 여행 시작하기 →</span>
         </a>
         <button id="cardCamera" class="activity-card" type="button" data-activity="camera">
@@ -92,11 +92,11 @@
       <p class="guide-lead">한 명은 태블릿을 들고, 한 명은 움직여 봐.</p>
       <div class="guide-steps">
         <div><strong>1. 역할 나누기</strong><span>한 친구는 정면에서 태블릿을 들고, 다른 친구는 팔이나 몸이 다 보이게 서요.</span></div>
-        <div><strong>2. 천천히 움직이기</strong><span>팔을 굽히고 펴며 <b>줄어듦 · 볼록</b> 변화를 보고, <b>옆에서 보기</b>와 <b>멈추기</b>를 눌러 봐요.</span></div>
+        <div><strong>2. 천천히 움직이기</strong><span>팔을 구부리고 펴며 <b>줄어듦 · 볼록</b> 변화를 보고, <b>옆에서 보기</b>와 <b>멈추기</b>를 눌러 봐요.</span></div>
       </div>
       <div class="guide-modes" role="radiogroup" aria-label="카메라 관찰 모드">
         <button id="camPresetArm" class="preset-btn" type="button" data-campreset="arm">
-          <b>팔 모드</b><span>팔 안쪽·바깥쪽 근육 집중</span>
+          <b>팔 모드</b><span>위팔 안쪽·바깥쪽 근육 집중</span>
         </button>
         <button id="camPresetUpper" class="preset-btn active" type="button" data-campreset="upper">
           <b>상반신 모드 (기본)</b><span>머리·몸통·양팔 함께 보기</span>
@@ -177,18 +177,18 @@
         <div class="timeline" id="motionPanel">
           <div class="motionheading">
             <div>
-              <span class="overline" id="jointTitle">양팔 굽힘</span>
+              <span class="overline" id="jointTitle">양팔 구부림</span>
               <strong><span id="angle">0</span><small>°</small></strong>
             </div>
             <div class="motion-select">
-              <button data-motion="arms" class="active" type="button">팔 굽히기</button>
-              <button data-motion="legs" type="button">다리 굽히기</button>
+              <button data-motion="arms" class="active" type="button">팔 구부리기</button>
+              <button data-motion="legs" type="button">다리 구부리기</button>
             </div>
             <button id="play" type="button" disabled>▶ 자동 움직임</button>
           </div>
-          <label for="bend" class="sr-only">관절 굽힘 각도</label>
+          <label for="bend" class="sr-only">관절 구부림 각도</label>
           <input id="bend" type="range" min="0" max="125" value="0" disabled>
-          <div class="rangeends"><span>0° · 편 때</span><span>125° · 굽혔을 때</span></div>
+          <div class="rangeends"><span>0° · 편 때</span><span>125° · 구부렸을 때</span></div>
         </div>
       </section>
 
@@ -204,12 +204,12 @@
           <div id="parts" class="textbook-grid"></div>
           <div id="partInfo">
             <strong>갈비뼈</strong>
-            <p>가슴의 모양을 만들고, 속에 있는 심장과 폐 같은 기관을 보호해요.</p>
+            <p>가슴의 형태를 만들고, 속에 있는 심장과 폐 같은 기관을 보호해요.</p>
           </div>
           <div id="boneFunctionsCard" class="bone-functions">
             <span class="bf-title">뼈의 세 가지 역할</span>
             <div class="bf-chips">
-              <span>① 모양을 만들어요</span>
+              <span>① 형태를 만들어요</span>
               <span>② 몸을 지탱해요</span>
               <span>③ 기관을 보호해요</span>
             </div>
@@ -223,35 +223,35 @@
         <!-- 2차시 기본: 움직임의 원리와 근육 길이 재기 -->
         <section class="discovery" id="motionDiscovery">
           <span class="overline">2차시 · 근육 길이 재기</span>
-          <h2>굽히고 펼 때 근육 길이를 비교해요</h2>
+          <h2>구부리고 펼 때 근육 길이를 비교해요</h2>
           <div id="lengthMeasureBox" class="measure-box">
             <div class="measure-item">
               <div class="pair">
-                <span id="frontMuscle"><i class="red"></i>팔 안쪽 근육 <small>(이두근)</small></span>
+                <span id="frontMuscle"><i class="red"></i>위팔 안쪽 근육</span>
                 <strong id="bicepsState">늘어남 · 평평</strong>
               </div>
               <div class="length-compare">
                 <span>편 때 <b id="frontBaseLen">100</b></span>
                 <span class="arrow">→</span>
-                <span class="now-val">지금(굽혔을 때) <b id="frontNowLen">100</b></span>
+                <span class="now-val">지금(구부렸을 때) <b id="frontNowLen">100</b></span>
               </div>
               <div class="meter"><div id="bicepsMeter"></div></div>
             </div>
             <div class="measure-item">
               <div class="pair">
-                <span id="backMuscle"><i class="blue"></i>팔 바깥쪽 근육 <small>(삼두근)</small></span>
+                <span id="backMuscle"><i class="blue"></i>위팔 바깥쪽 근육</span>
                 <strong id="tricepsState">줄어듦 · 볼록</strong>
               </div>
               <div class="length-compare">
                 <span>편 때 <b id="backBaseLen">100</b></span>
                 <span class="arrow">→</span>
-                <span class="now-val">지금(굽혔을 때) <b id="backNowLen">100</b></span>
+                <span class="now-val">지금(구부렸을 때) <b id="backNowLen">100</b></span>
               </div>
               <div class="meter blue"><div id="tricepsMeter"></div></div>
             </div>
           </div>
-          <p id="motionLesson">팔을 굽히면 팔 안쪽 근육의 길이가 줄어들고 볼록해지며, 팔 바깥쪽 근육은 길이가 늘어나고 평평해져요. 뼈의 길이는 그대로예요.</p>
-          <p class="glow-note"><i></i><span>노랗게 빛나는 효과는 움직이는 동안에만 나타나고, 이름표의 <b>줄어듦 · 볼록</b>은 굽힌 상태를 유지할 때도 계속 보여요.</span></p>
+          <p id="motionLesson">팔을 구부리면 위팔 안쪽 근육의 길이가 줄어들고 위팔 안쪽이 볼록해져요. 위팔 바깥쪽 근육의 길이는 늘어나요. 안쪽 근육과 바깥쪽 근육이 함께 작용하며, 뼈의 길이는 그대로예요.</p>
+          <p class="glow-note"><i></i><span>노랗게 빛나는 효과는 움직이는 동안에만 나타나고, 이름표의 <b>줄어듦 · 볼록</b>은 구부린 상태를 유지할 때도 계속 보여요.</span></p>
           <small class="measure-note">※ 숫자는 실제 cm가 아니라 편 때(100)와 비교한 상대 길이예요. 근육 모양은 변화를 쉽게 비교하도록 강조했어요.</small>
           <div class="sub-activity-links">
             <a href="arm.html">팔 확대 3D 탐구 →</a>
@@ -263,7 +263,7 @@
         <details id="morePartsDetails" class="panel fold-panel">
           <summary>🔍 더 알아보기 (세부 38개 부위 · 학술 이름)</summary>
           <div class="fold-body">
-            <input id="partSearch" type="search" placeholder="세부 뼈·근육 이름 찾기 (예: 이두근, 척추)" aria-label="부위 이름 검색">
+            <input id="partSearch" type="search" placeholder="세부 뼈·근육 이름 찾기 (예: 위팔, 척추뼈)" aria-label="부위 이름 검색">
             <div id="moreParts" class="more-parts"></div>
           </div>
         </details>

@@ -32,11 +32,14 @@ for(let p=0;p<=1;p+=.01){const i=order.indexOf(Data.organAt(p));assert(i>=lastIn
 // 쓴 공기: 폐에서 늘고 몸 밖에서 줄며, 지나가는 길에서는 그대로
 assert(Data.updateUsed(0,'lungs',.1)>0);assert.equal(Data.updateUsed(.5,'trachea',.1),.5);assert(Data.updateUsed(1,'outside',.1)<1);
 assert.equal(Data.updateUsed(1,'lungs',10),1);assert.equal(Data.updateUsed(0,'outside',10),0);
-// 공기 성분: 내쉰 공기에 산소는 적고 이산화 탄소는 많음
-assert(Data.AIR.exhaled.oxygen<Data.AIR.inhaled.oxygen);assert(Data.AIR.exhaled.carbonDioxide>Data.AIR.inhaled.carbonDioxide);
 assert.equal(Data.perMinuteFromCount(5),20);assert.equal(Data.perMinuteFromCount(-3),0);assert.equal(Data.perMinuteFromCount('x'),0);
-assert.deepEqual(Data.MODEL_PARTS.map(p=>p.answer),['기관','기관지','폐']);
-assert.deepEqual(Data.ORGANS.map(o=>o.id),['nose','trachea','bronchi','lungs','alveoli','exhale']);
+assert.deepEqual(Data.MODEL_PARTS.map(p=>p.answer),['코','숨관','숨관가지','폐']);
+assert.deepEqual(Data.ORGANS.map(o=>o.id),['nose','trachea','bronchi','lungs','blood','exhale']);
+assert.deepEqual(Data.ORGANS.slice(0,4).map(o=>o.name),['코','숨관','숨관가지','폐']);assert.deepEqual(Data.ROUTE_OUT,['폐','숨관가지','숨관','코']);
+// 교과서 용어(숨관·숨관가지)와 지도서 유의점(폐포·기체 교환 원리 제외)
+const studentText=read('web/respiration.html').replace(/<details class="teacher">[\s\S]*?<\/details>/,'')+read('web/respiration-data.mjs')+read('web/respiration.js');
+for(const word of ['기관지','폐포','공기주머니','횡격막','가로막','허파','이산화탄소','질소'])assert(!studentText.includes(word),`교과서 범위 밖 표현: ${word}`);
+assert(!/[^흡화환설]기관[을이 과·,]/.test(studentText.replace(/호흡기관|소화기관|순환기관|배설기관|기관은 서로|연결 기관|여러 기관/g,'')),'숨관을 기관으로 쓰지 않음');
 for(const o of Data.ORGANS)assert(o.name&&o.title&&o.text&&o.question&&o.hint);
 
 // DOM 없이 화면 코드의 상태 변화를 검사합니다. 경로 좌표는 대체값이며 실제 화면 모양을 검증하지 않습니다.
@@ -79,7 +82,7 @@ ids['#seek'].oninput({target:{value:'.6'}});for(let i=0;i<30;i++)run(`tick(${t+=
 // 기관 선택과 내쉬기
 for(const node of groups.organ)node.fire('click');
 ids['#route'].children[0].onclick();assert.equal(ids['#organName'].textContent,'코');assert.match(ids['#playStatus'].textContent,/코를 살펴보세요/);
-ids['#route'].children[1].onclick();assert.match(ids['#playStatus'].textContent,/기관을 살펴보세요/);
+ids['#route'].children[1].onclick();assert.match(ids['#playStatus'].textContent,/숨관을 살펴보세요/);ids['#route'].children[2].onclick();assert.match(ids['#playStatus'].textContent,/숨관가지를 살펴보세요/);assert(ids['#bronchioles'].classList.contains('selected'));
 ids['#route'].children[5].onclick();assert.equal(breath(),1);for(let i=0;i<20;i++)run(`tick(${t+=40})`);assert(breath()<1);assert.equal(run('state.lastDirection'),-1);
 // 휴식·운동
 groups.mode[1].onclick();assert.equal(ids['#rate'].textContent,30);assert.match(ids['#modeExplain'].textContent,/빠르고 깊게/);groups.mode[0].onclick();assert.equal(ids['#rate'].textContent,15);
@@ -91,25 +94,27 @@ assert.equal(ids['#restMinute'].textContent,'약 16번');assert.equal(ids['#coun
 ids['#countExercise'].onclick();ids['#countStart'].onclick();for(let i=0;i<8;i++)ids['#countTap'].onclick();now=40000;intervals.filter(Boolean).at(-1)();
 assert.equal(ids['#exerciseMinute'].textContent,'약 32번');assert.match(ids['#countCompare'].textContent,/16번 더/);
 // 모형 맞히기
-const rows=ids['#modelRows'].children;assert.equal(rows.length,3);
+const rows=ids['#modelRows'].children;assert.equal(rows.length,4);
 rows[0].children.find(b=>b.dataset.choice==='폐').onclick();assert.match(ids['#modelFeedback'].textContent,/다시 생각/);
-for(const [i,c] of [[0,'기관'],[1,'기관지'],[2,'폐']])rows[i].children.find(b=>b.dataset.choice===c).onclick();assert.match(ids['#modelFeedback'].textContent,/모두 맞았어요/);
+for(const [i,c] of [[0,'코'],[1,'숨관'],[2,'숨관가지'],[3,'폐']])rows[i].children.find(b=>b.dataset.choice===c).onclick();assert.match(ids['#modelFeedback'].textContent,/모두 맞았어요/);
 // 연결·퀴즈
 groups.connection[0].onclick();assert.equal(ids['#connectionLink'].href,'circulation.html');assert.equal(ids['#connectionLink'].hidden,false);
 groups.connection[2].onclick();assert.equal(ids['#connectionLink'].hidden,true);assert.match(ids['#connectionText'].textContent,/콩팥/);
 const quiz=ids['#quizItems'].children;assert.equal(quiz.length,3);
 for(const item of quiz){const [,choices,fb]=item.children;for(const c of choices.children){c.onclick();assert(fb.textContent.length>5)}}
-quiz[1].children[1].children[1].onclick();assert.match(quiz[1].children[2].textContent,/맞아요/);
+for(const [qi,correct] of [[0,0],[1,1],[2,1]]){quiz[qi].children[1].children[correct].onclick();assert.match(quiz[qi].children[2].textContent,/맞아요/)}
+// 페트병 모형
+ids['#bottlePress'].fire('pointerdown',{pointerId:2});assert.match(ids['#bottleStatus'].textContent,/밖으로 나가요/);ids['#bottlePress'].fire('pointerup');assert.match(ids['#bottleStatus'].textContent,/풍선으로 들어가요/);
 // 숨겨진 탭에서는 진행 멈춤
 ids['#play'].onclick();document.hidden=true;listeners.visibilitychange();const hidden=breath();run(`tick(${t+=5000})`);assert.equal(breath(),hidden);document.hidden=false;listeners.visibilitychange();
 run("view('three')");assert.equal(ids['#airMap'].getAttribute('hidden'),'');assert.equal(ids['#threeStage'].hidden,false);ids['#flowView'].onclick();assert.equal(ids['#airMap'].getAttribute('hidden'),null);
 
 // 연결·오프라인 자산
 const assets=Array.from(read('web/sw.js').matchAll(/'\.\/([^']*)'/g),m=>m[1]);
-for(const name of ['respiration.html','respiration.css','respiration.js','respiration-data.mjs','respiration-3d.js','models/atlas/m_diaphragm_chest.glb'])assert(assets.includes(name),name);
+for(const name of ['respiration.html','respiration.css','respiration.js','respiration-data.mjs','respiration-3d.js'])assert(assets.includes(name),name);
 const dist=path.join(root,'site-source/dist');
 if(fs.existsSync(dist))for(const asset of assets)assert(fs.existsSync(path.join(dist,asset))||fs.existsSync(path.join(root,'web',asset)),`Missing offline asset: ${asset}`);
 for(const url of [...read('web/respiration-3d.js').matchAll(/url:'\.\/([^']+)'/g)].map(m=>m[1]))assert(assets.includes(url),`3D 모델이 오프라인 목록에 없음: ${url}`);
 assert(read('web/index.html').includes('href="respiration.html"'));
 assert(read('web/circulation-data.mjs').includes("'respiration.html'"));
-console.log('PASS: breathing curve, hold/keyboard/slider controls, air path order, used-air colouring, organ selection, rate count, straw model, connections, quiz, hidden-tab suspension and offline assets');
+console.log('PASS: textbook terms (숨관·숨관가지), breathing curve, hold/keyboard/slider controls, air path order, organ selection, rate count, textbook and bottle models, connections, quiz, hidden-tab suspension and offline assets');
