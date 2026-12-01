@@ -1,7 +1,8 @@
-const CACHE_NAME='body-motion-lab-textbook-v2';
+const CACHE_NAME='body-motion-lab-textbook-v3';
 
 const CORE_ASSETS=[
   './circulation.html', './circulation.css', './circulation.js', './circulation-data.mjs', './circulation-3d.js',
+  './excretion.html', './excretion.css', './excretion.js', './excretion-data.mjs',
   './respiration.html', './respiration.css', './respiration.js', './respiration-data.mjs', './respiration-3d.js',
   './qwop.html', './vendor/planck.min.js',
   './muscle-emphasis.js',

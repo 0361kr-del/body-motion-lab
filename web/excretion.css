@@ -1,0 +1,42 @@
+/* 6차시 배설기관: circulation.css의 공통 화면 위에 필요한 부분만 더합니다. */
+#kidneyMap{width:100%;height:100%;display:block}
+.blood-paths path{stroke:none}
+.organ-hit{cursor:pointer;outline:none}
+.organ-hit.selected path,.organ-hit.selected ellipse{stroke:#f8df9c!important;stroke-width:4}
+.organ-hit:focus-visible path,.organ-hit:focus-visible ellipse{stroke:#f8df9c!important}
+.map-pick:focus-visible{outline:none}.map-pick:focus-visible rect{stroke:#f8df9c;stroke-width:3}
+.labels path{fill:none;opacity:.6}
+.legend i.waste{background:#a77a4f}.legend i.blood{background:#e9717f}.legend i.urine{background:#e6c95a}
+.panel-top .view-switch button{font-size:14px}
+.hold-btn{background:#4a4426;border-color:#e6d17a;font-weight:700;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.hold-btn.pressed,.hold-btn[aria-pressed=true]{background:#7a6d2a;border-color:#fff0a8;color:#fff}
+.meter-row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin:16px 0 10px;font-size:14px;color:var(--muted)}
+.bladder-meter{position:relative;height:16px;background:#0c1c29;border-radius:8px;overflow:hidden}
+.bladder-meter i{display:block;height:100%;width:0;background:#e6c95a;border-radius:8px;transition:width .2s}
+.bladder-meter .urge-mark{position:absolute;top:0;bottom:0;left:75%;width:2px;background:#f08a9a}
+.bladder-meter.urge i{background:#f0b35a}
+#bladderStatus{color:#f3e3a0}
+.think{margin-top:14px;background:#0c1c29;border-radius:12px;padding:10px 14px;font-size:14px}
+.think summary{cursor:pointer;color:var(--mint);min-height:30px;line-height:1.5}
+.think p{color:#d6e5ec;margin-top:8px}
+#microPanel.focus{outline:2px solid #f8df9c;outline-offset:2px}
+.route-list{margin:14px 0 6px;padding-left:22px;font-size:15px;line-height:1.9;color:#d5e4ec}
+.route-list b{color:#f3e3a0}
+#route{grid-template-columns:repeat(5,minmax(0,1fr))}
+.activity{border:1px solid var(--line);border-radius:18px;padding:24px;background:#102331;margin-bottom:24px}
+.activity h2{font-size:22px;margin-top:4px}
+.activity-lead{color:#bfd3dd;margin:12px 0 16px}
+.order-choices{display:flex;gap:10px;flex-wrap:wrap}
+.order-choices button{min-width:110px;font-size:16px;font-weight:650}
+.order-choices button.right{background:#2a514d;border-color:var(--mint);color:#c9ffed;opacity:.75}
+.order-choices button.wrong{background:#4d2b35;border-color:#f08a9a}
+.order-picked{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:52px;margin:16px 0 8px;padding:8px 12px;background:#0b1b28;border-radius:12px}
+.order-picked span{padding:6px 12px;border-radius:999px;background:#4a4426;color:#fff0a8;font-weight:650}
+.order-picked span+span::before{content:'→ ';color:var(--mint)}
+.order-buttons button{font-size:14px}
+#orderFeedback,#clayFeedback{color:var(--mint);font-size:14px;margin-top:10px;min-height:24px}
+.clay-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.clay-steps button{width:100%;text-align:left;font-size:15px}
+@media(max-width:1100px){#route{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:550px){#kidneyMap text{font-size:20px}#kidneyMap .map-small,#kidneyMap .map-caption{font-size:16px}#route{grid-template-columns:repeat(2,1fr)}.activity{padding:18px}.meter-row{grid-template-columns:1fr}.order-choices button{flex:1 1 40%}}
+@media(prefers-reduced-motion:reduce){.bladder-meter i{transition:none}}

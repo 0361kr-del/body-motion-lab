@@ -61,7 +61,7 @@ ids['#seek'].oninput({target:{value:'4'}});ids['#play'].onclick();assert.equal(p
 ids['#stepPause'].checked=false;run('state.position=3.99;tick(5000);tick(5100)');assert(position()<1);assert.equal(run('state.playing'),true);
 document.hidden=true;listeners.visibilitychange();const hiddenPos=position();run('tick(9999)');assert.equal(position(),hiddenPos);document.hidden=false;listeners.visibilitychange();run('tick(11000)');assert.equal(position(),hiddenPos);
 // 연결
-for(const node of groups.connection){node.onclick();assert(ids['#connectionDiagram'].children.length>0)}assert.match(ids['#connectionText'].textContent,/콩팥/);assert.equal(ids['#connectionLink'].hidden,true);
+for(const node of groups.connection){node.onclick();assert(ids['#connectionDiagram'].children.length>0)}assert.match(ids['#connectionText'].textContent,/콩팥/);assert.equal(ids['#connectionLink'].getAttribute('href'),'excretion.html');
 groups.connection[1].onclick();assert.equal(ids['#connectionLink'].getAttribute('href'),'respiration.html');groups.connection[0].onclick();assert.equal(ids['#connectionLink'].getAttribute('href'),'digestion.html');
 // 실험 장치
 for(let i=0;i<4;i++)ids['#pumpPress'].onclick();assert.equal(ids['#pumpCount'].textContent,'4');assert.match(ids['#pumpStatus'].textContent,/순환/);ids['#pumpReset'].onclick();assert.equal(ids['#pumpCount'].textContent,'0');
@@ -79,6 +79,6 @@ const assets=Array.from(read('web/sw.js').matchAll(/'\.\/([^']*)'/g),m=>m[1]);
 const dist=path.join(root,'site-source/dist');
 if(fs.existsSync(dist))for(const asset of assets)assert(fs.existsSync(path.join(dist,asset))||fs.existsSync(path.join(root,'web',asset)),`Missing offline asset: ${asset}`);
 for(const name of ['circulation.html','circulation.css','circulation.js','circulation-data.mjs','circulation-3d.js','qwop.html','digestion.html'])assert(assets.includes(name));
-for(const name of ['digestion.html','qwop.html','circulation.html','respiration.html'])assert(read('web/index.html').includes(`href="${name}"`));
+for(const name of ['digestion.html','qwop.html','circulation.html','respiration.html','excretion.html'])assert(read('web/index.html').includes(`href="${name}"`));
 assert(read('web/index.html').includes('id="cardObserve"'));assert(read('web/index.html').includes('id="cardMotion"'));
 console.log('PASS: textbook loop (heart → vessels → body → heart), cargo continuity, pause/resume, exchange, manual controls, hidden-tab suspension, connections, apparatus model, quiz, SVG coordinates and offline asset paths');

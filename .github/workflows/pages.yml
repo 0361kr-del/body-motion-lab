@@ -49,6 +49,8 @@ jobs:
           node --check site-source/dist/digestion-data.js
           node tests/circulation.mjs
           node tests/respiration.mjs
+          node --check site-source/dist/excretion.js
+          node tests/excretion.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site-source/dist

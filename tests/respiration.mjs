@@ -99,7 +99,7 @@ rows[0].children.find(b=>b.dataset.choice==='폐').onclick();assert.match(ids['#
 for(const [i,c] of [[0,'코'],[1,'숨관'],[2,'숨관가지'],[3,'폐']])rows[i].children.find(b=>b.dataset.choice===c).onclick();assert.match(ids['#modelFeedback'].textContent,/모두 맞았어요/);
 // 연결·퀴즈
 groups.connection[0].onclick();assert.equal(ids['#connectionLink'].href,'circulation.html');assert.equal(ids['#connectionLink'].hidden,false);
-groups.connection[2].onclick();assert.equal(ids['#connectionLink'].hidden,true);assert.match(ids['#connectionText'].textContent,/콩팥/);
+groups.connection[2].onclick();assert.equal(ids['#connectionLink'].href,'excretion.html');assert.match(ids['#connectionText'].textContent,/콩팥/);
 const quiz=ids['#quizItems'].children;assert.equal(quiz.length,3);
 for(const item of quiz){const [,choices,fb]=item.children;for(const c of choices.children){c.onclick();assert(fb.textContent.length>5)}}
 for(const [qi,correct] of [[0,0],[1,1],[2,1]]){quiz[qi].children[1].children[correct].onclick();assert.match(quiz[qi].children[2].textContent,/맞아요/)}

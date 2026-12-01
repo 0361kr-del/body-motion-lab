@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1723"><title>노폐물의 여행 · 움직임 탐구실</title><link rel="icon" href="data:,"><link rel="stylesheet" href="circulation.css"><link rel="stylesheet" href="excretion.css"></head>
+<body>
+<header><a class="brand" href="./">◈ 움직임 탐구실</a><span>우리 몸의 구조와 기능</span><button id="fullscreen" type="button">교실 화면</button></header>
+<main>
+<section class="intro"><div><p class="eyebrow">EXCRETION LAB · 6차시</p><h1>쏙쏙 걸러서, 노폐물의 여행.</h1><p>우리 몸에 생긴 노폐물은 어떻게 몸 밖으로 나갈까요?</p></div><div class="term-card"><b>배설</b><span>우리 몸에 생긴 노폐물을 몸 밖으로 내보내는 과정</span><b>배설기관</b><span>콩팥, 오줌관, 방광, 요도 등</span></div></section>
+<div class="workspace">
+<section class="map-panel" aria-label="배설기관 관찰">
+<div class="panel-top"><div class="view-switch" role="group" aria-label="관찰"><button type="button" id="play" class="primary">관찰 시작</button><button type="button" id="drink">물 마시기</button></div><span class="live"><span aria-hidden="true">💧</span> <span id="levelText">0</span><small>% · 방광</small></span></div>
+<div id="mapArea">
+<svg id="kidneyMap" viewBox="0 0 720 560" aria-labelledby="mapTitle mapDesc" role="group"><title id="mapTitle">콩팥에서 걸러진 노폐물이 오줌이 되어 오줌관, 방광, 요도를 지나 몸 밖으로 나가는 길</title><desc id="mapDesc">정면에서 본 원리 모형입니다. 콩팥은 등허리 쪽 좌우에 있으며 혈관과 연결되어 있습니다. 오줌관이 콩팥과 방광을 잇고, 방광 아래의 요도로 오줌이 나갑니다.</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#597488" opacity=".18"/></pattern><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#1f3d50"/><stop offset="1" stop-color="#16303f"/></linearGradient><clipPath id="bladderClip"><ellipse cx="360" cy="420" rx="42" ry="34"/></clipPath></defs>
+<rect width="720" height="560" fill="url(#grid)"/>
+<text x="30" y="35" class="map-caption" id="mapCaption">혈액 → 콩팥 → 오줌관 → 방광 → 요도 → 몸 밖</text>
+<path d="M290 60Q250 66 236 100L222 400Q226 470 290 490L320 500H400L430 490Q494 470 498 400L484 100Q470 66 430 60Z" fill="url(#skin)" stroke="#43697e" stroke-width="2" aria-hidden="true"/>
+<path d="M300 520L320 500M420 520L400 500" stroke="#43697e" stroke-width="2" aria-hidden="true"/>
+<text x="360" y="88" text-anchor="middle" class="map-small" aria-hidden="true">등허리 쪽에 있는 기관을 앞에서 비춰 본 모습</text>
+<g class="vessel" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M350 100V372M370 100V372" stroke="#c95a6c" stroke-width="10" opacity=".55"/></g>
+<g fill="none" aria-hidden="true" class="blood-paths"><path id="bloodL" d="M350 100V206Q334 206 316 222Q330 246 350 246V372"/><path id="bloodR" d="M370 100V200Q386 200 404 216Q390 240 370 240V372"/></g>
+<g class="branch" fill="none" stroke="#c95a6c" stroke-width="8" stroke-linecap="round" opacity=".7" aria-hidden="true"><path d="M350 206Q334 206 316 222M316 222Q330 246 350 246M370 200Q386 200 404 216M404 216Q390 240 370 240"/></g>
+<g class="organ-hit" data-organ="kidney" role="button" tabindex="0" aria-label="콩팥 살펴보기"><path id="kidneyL" d="M300 180C262 170 250 214 256 250C262 288 300 296 312 270C318 256 304 244 312 230C322 214 330 186 300 180Z" fill="#9b4a52" stroke="#e5a0a8" stroke-width="2.5"/><path id="kidneyR" d="M420 174C458 164 470 208 464 244C458 282 420 290 408 264C402 250 416 238 408 224C398 208 390 180 420 174Z" fill="#9b4a52" stroke="#e5a0a8" stroke-width="2.5"/></g>
+<g class="organ-hit" data-organ="ureter" role="button" tabindex="0" aria-label="오줌관 살펴보기"><path id="ureterL" d="M292 284C300 330 320 370 340 396" fill="none" stroke="#e6d17a" stroke-width="7" stroke-linecap="round"/><path id="ureterR" d="M428 278C420 326 400 370 380 396" fill="none" stroke="#e6d17a" stroke-width="7" stroke-linecap="round"/><path d="M292 284C300 330 320 370 340 396M428 278C420 326 400 370 380 396" stroke="transparent" stroke-width="26" fill="none"/></g>
+<g class="organ-hit" data-organ="bladder" role="button" tabindex="0" aria-label="방광 살펴보기"><ellipse cx="360" cy="420" rx="42" ry="34" fill="#2b3d47" stroke="#e6d17a" stroke-width="3"/><rect id="urineFill" x="318" y="454" width="84" height="0" fill="#e6c95a" opacity=".85" clip-path="url(#bladderClip)"/></g>
+<g class="organ-hit" data-organ="urethra" role="button" tabindex="0" aria-label="요도 살펴보기"><path id="urethra" d="M360 454V516" stroke="#e6d17a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M360 454V516" stroke="transparent" stroke-width="26" fill="none"/></g>
+<g id="bloodDots" aria-hidden="true"></g><g id="urineDots" aria-hidden="true"></g>
+<g class="labels" aria-hidden="true" stroke="#8aa9b9" stroke-width="1.5"><path d="M190 232H256M530 330H412M530 420H402M190 500H358M190 140H350"/></g>
+<g class="map-pick" data-organ="blood" role="button" tabindex="0" aria-label="콩팥과 혈액의 관계 살펴보기"><rect x="40" y="120" width="150" height="40" rx="20"/><text x="115" y="146" text-anchor="middle">혈관 · 혈액</text></g>
+<g class="map-pick" data-organ="kidney" role="button" tabindex="0" aria-label="콩팥"><rect x="80" y="212" width="110" height="40" rx="20"/><text x="135" y="238" text-anchor="middle">콩팥</text></g>
+<g class="map-pick" data-organ="ureter" role="button" tabindex="0" aria-label="오줌관"><rect x="530" y="310" width="120" height="40" rx="20"/><text x="590" y="336" text-anchor="middle">오줌관</text></g>
+<g class="map-pick" data-organ="bladder" role="button" tabindex="0" aria-label="방광"><rect x="530" y="400" width="120" height="40" rx="20"/><text x="590" y="426" text-anchor="middle">방광</text></g>
+<g class="map-pick" data-organ="urethra" role="button" tabindex="0" aria-label="요도"><rect x="80" y="480" width="110" height="40" rx="20"/><text x="135" y="506" text-anchor="middle">요도</text></g>
+<text x="360" y="548" text-anchor="middle" class="map-small" aria-hidden="true">몸 밖 · 크기와 위치를 단순하게 그린 원리 모형</text>
+</svg>
+</div>
+<div class="legend"><span><i class="waste"></i>노폐물</span><span><i class="blood"></i>혈액</span><span><i class="urine"></i>오줌</span></div>
+<div class="player"><div class="play-buttons"><button type="button" id="void" class="hold-btn" aria-pressed="false">꾹 누르면 오줌 누기</button><label class="speed-label">보기 속도<select id="speed" aria-label="보기 속도"><option value="0.5">느리게</option><option value="1" selected>보통</option><option value="2">빠르게</option></select></label></div>
+<div class="meter-row"><span>방광에 모인 오줌</span><div class="bladder-meter" role="meter" aria-label="방광에 모인 오줌" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bladderMeter"><i id="bladderBar"></i><b class="urge-mark"></b></div></div>
+<div class="player-bottom"><span id="bladderStatus">방광에 오줌이 조금 모였어요.</span><span id="playStatus" role="status">‘관찰 시작’을 눌러 보세요.</span></div></div>
+</section>
+<aside>
+<section class="discovery"><p class="eyebrow" id="organName">콩팥</p><h2 id="organTitle">혈액에 있는 노폐물을 걸러 내요</h2><p id="organText"></p><details class="think"><summary id="organQuestion">함께 생각해요</summary><p id="organHint"></p></details>
+<div id="microPanel"><div id="microHeading">콩팥에서 걸러 내기</div><svg id="micro" viewBox="0 0 360 172" role="img" aria-label="콩팥은 혈액에 있는 노폐물을 걸러 내고, 걸러진 노폐물은 오줌이 돼요"><text x="180" y="18" text-anchor="middle">콩팥으로 들어온 혈액</text><rect x="8" y="26" width="344" height="44" rx="22" fill="#4a2a3a" stroke="#c97a8d"/><rect x="8" y="100" width="344" height="40" rx="20" fill="#4a4426" stroke="#e6d17a"/><text x="180" y="162" text-anchor="middle">오줌</text><g id="microParticles"></g></svg><p id="microCaption">노폐물: 혈액 → 걸러져 오줌으로 · 걸러진 혈액은 다시 온몸으로</p></div></section>
+<section class="compare"><div class="section-title"><h2>우리 몸에 생긴 노폐물을 몸 밖으로 내보내는 과정</h2></div><ol class="route-list"><li>노폐물은 <b>혈액</b>을 따라 이동해요.</li><li><b>콩팥</b>에서 걸러져요.</li><li>걸러진 노폐물은 <b>오줌</b>이 되어 <b>오줌관</b>을 지나요.</li><li><b>방광</b>에 모였다가</li><li><b>요도</b>를 통해 몸 밖으로 나가요.</li></ol><p class="fine">노폐물: 우리 몸에서 생명 활동을 하면서 만들어진 물질로, 몸에 필요가 없거나 해가 되는 물질이에요.</p></section>
+</aside>
+</div>
+<nav id="route" aria-label="배설기관 살펴보기"></nav>
+
+<section class="activity" id="orderActivity" aria-labelledby="orderTitle"><div class="section-title"><div><p class="eyebrow">탐구 활동 · 순서대로 눌러요</p><h2 id="orderTitle">콩팥에서 걸러진 노폐물은 어디를 지나 몸 밖으로 나갈까요?</h2></div></div>
+<p class="activity-lead">오줌이 지나가는 순서대로 기관을 눌러 보세요.</p><div id="orderChoices" class="order-choices"></div><div id="orderPicked" class="order-picked" aria-live="polite"></div><div class="order-buttons"><button type="button" id="orderReset">다시 하기</button></div><p id="orderFeedback" role="status">첫 번째 기관을 눌러 보세요.</p></section>
+
+<section class="activity" id="clayActivity" aria-labelledby="clayTitle"><div class="section-title"><div><p class="eyebrow">대체 탐구 활동 · 나만의 배설기관 모형</p><h2 id="clayTitle">색점토로 배설기관 모형을 만들어 볼까요?</h2></div></div>
+<p class="activity-lead">준비물: 배설기관 모형, 색점토, 흰 종이 · 다 한 단계를 눌러 표시해요.</p><ol id="claySteps" class="clay-steps"></ol><p id="clayFeedback" role="status"></p></section>
+
+<section class="connections"><div class="section-title"><div><p class="eyebrow">기관은 서로 연결돼요</p><h2>배설기관은 다른 기관과 어떻게 이어질까요?</h2></div></div><div class="connection-tabs" role="group" aria-label="연결 기관"><button type="button" data-connection="circulation" class="active" aria-pressed="true">4차시 · 순환기관</button><button type="button" data-connection="breathing" aria-pressed="false">5차시 · 호흡기관</button><button type="button" data-connection="digestion" aria-pressed="false">3차시 · 소화기관</button></div><div class="connection-content"><div><h3 id="connectionTitle"></h3><p id="connectionText"></p><p id="connectionQuestion" class="question"></p><a id="connectionLink" href="circulation.html"></a></div><div id="connectionDiagram" class="connection-diagram"></div></div></section>
+
+<section class="quiz"><p class="eyebrow">나의 발견</p><h2>노폐물의 여행을 확인해 볼까요?</h2><div id="quizItems"></div></section>
+<section class="widen"><p class="eyebrow">생각 넓히기</p><p>물을 많이 마시면 왜 금방 오줌이 마려울까요? 물을 많이 마시면 방광이 금방 가득 차서 오줌이 마려울 수 있어요. 위의 <b>물 마시기</b>를 눌러 방광이 차는 빠르기를 비교해 보세요.</p></section>
+<details class="teacher"><summary>모형 안내 · 출처</summary><p>학습 내용과 용어는 6학년 과학 교과서 34~35쪽·실험관찰 28~29쪽 범위에 맞췄습니다. 지도서 유의점에 따라 콩팥, 오줌관, 방광, 요도만 다루며 배설되는 물질은 오줌으로 한정합니다. 콩팥에서 오줌이 걸러지는 과정과 세부 기관, 재흡수 등의 개념은 다루지 않습니다.</p><p>콩팥은 실제로 등허리 쪽에 있지만, 경로를 함께 보기 위해 앞에서 비춰 본 모습으로 그렸습니다. 혈관은 큰 혈관과 콩팥으로 가는 갈래만 단순하게 그렸습니다. 오줌이 만들어지는 빠르기, 방광의 양과 ‘물 마시기’ 효과는 비교를 위한 상대적인 표현이며 실제 양이나 시간이 아닙니다.</p><p>이 차시는 기존 앱에 콩팥 3D 모형이 없어 2D 원리 모형으로만 관찰합니다.</p><p>내용 확인: <a href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work" target="_blank" rel="noopener">NIDDK · 콩팥이 하는 일</a>.</p></details>
+</main><footer>움직임 탐구실 · 관찰하고, 비교하고, 설명하기</footer><script type="module" src="excretion.js"></script></body></html>
